@@ -1,0 +1,56 @@
+imageTag: latest
+ecrRegistry: ""
+
+backend:
+  replicaCount: 2
+  imageRepository: investorhub-backend
+  port: 8080
+
+frontend:
+  replicaCount: 2
+  imageRepository: investorhub-frontend
+  port: 80
+
+serviceAccount:
+  create: true
+  name: ""
+  annotations: {}
+
+ingress:
+  enabled: true
+  className: alb
+  host: investorhub.example.com
+
+externalSecret:
+  enabled: true
+  secretStoreName: investorhub-secrets
+  secretName: investorhub/application
+  targetName: investorhub-runtime
+
+autoscaling:
+  backend:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 6
+    targetCPUUtilizationPercentage: 70
+  frontend:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 6
+    targetCPUUtilizationPercentage: 70
+
+resources:
+  backend:
+    requests:
+      cpu: 250m
+      memory: 512Mi
+    limits:
+      cpu: "1"
+      memory: 1Gi
+  frontend:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi

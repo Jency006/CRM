@@ -1,0 +1,869 @@
+1. PROJECT OVERVIEW
+
+Project Name: InvestorHub
+
+Project Type: Enterprise Investor CRM and Marketing Automation Platform.
+
+Business Objective:
+
+Build a platform that allows organizations to manage investors, leads, customers, onboarding workflows and marketing campaigns.
+
+The application should support automated communication whenever a new lead or investor is registered.
+
+It should demonstrate real-world full-stack development, cloud architecture, Infrastructure as Code, CI/CD, Kubernetes, security and monitoring.
+
+2. TECHNOLOGY STACK
+
+Frontend:
+
+Angular
+
+TypeScript
+
+Angular Material
+
+HTML5
+
+SCSS
+
+Reactive Forms
+
+Angular Router
+
+HTTP Interceptors
+
+Backend:
+
+Java 21
+
+Spring Boot 3
+
+Spring Security
+
+JWT Authentication
+
+Spring Data JPA
+
+Hibernate
+
+REST APIs
+
+Maven
+
+Bean Validation
+
+JUnit 5
+
+Mockito
+
+Database:
+
+PostgreSQL
+
+Spring Data JPA
+
+Database migrations using Flyway
+
+DevOps:
+
+Git
+
+GitHub
+
+GitHub Actions
+
+Jenkins
+
+Docker
+
+Docker Compose
+
+Kubernetes
+
+Helm
+
+Terraform
+
+Trivy
+
+SonarQube
+
+Cloud:
+
+Primary cloud: AWS
+
+AWS VPC
+
+Public and private subnets
+
+Internet Gateway
+
+NAT Gateway
+
+Route Tables
+
+Security Groups
+
+AWS EKS
+
+AWS ECR
+
+AWS RDS PostgreSQL
+
+AWS Application Load Balancer
+
+IAM Roles
+
+AWS Secrets Manager
+
+CloudWatch
+
+Monitoring:
+
+Prometheus
+
+Grafana
+
+CloudWatch
+
+Secondary deployment:
+
+Azure AKS
+
+Azure Virtual Network
+
+Azure Container Registry
+
+Azure Database for PostgreSQL
+
+Azure Key Vault
+
+3. APPLICATION MODULES
+
+Develop the following modules.
+
+A. Authentication and Authorization
+
+User registration and login.
+
+Spring Security with JWT.
+
+Access and refresh token management.
+
+BCrypt password encryption.
+
+Role-based access control.
+
+ADMIN role.
+
+SALES role.
+
+INVESTOR role.
+
+Protected Angular routes.
+
+Backend API authorization.
+
+B. Investor CRM
+
+Create investor profiles.
+
+Update investor information.
+
+Delete investor records with appropriate authorization.
+
+View investor details.
+
+Search and filter investors.
+
+Assign investors to sales representatives.
+
+Track investor status.
+
+Maintain activity history.
+
+C. Lead Management
+
+Create and manage leads.
+
+Track lead sources.
+
+Lead assignment.
+
+Lead conversion into investors.
+
+Lead status tracking.
+
+Trigger automation when a new lead is created.
+
+D. Investor Onboarding
+
+Investor registration.
+
+Profile completion.
+
+Document upload.
+
+Document verification.
+
+Admin approval and rejection.
+
+Onboarding status tracking.
+
+Audit history.
+
+E. Marketing Automation
+
+Create email campaigns.
+
+Create SMS campaigns.
+
+Segment investors.
+
+Configure campaign triggers.
+
+Automatically trigger campaigns after lead registration.
+
+Automatically trigger onboarding notifications.
+
+Track campaign execution status.
+
+Handle failed messages and retries.
+
+Implement duplicate-event protection.
+
+Integrations:
+
+Email provider through an interchangeable adapter.
+
+SMS provider through an interchangeable adapter.
+
+Telegram Bot API.
+
+Discord Webhooks.
+
+Use sandbox/test integrations initially. Never send unsolicited marketing messages.
+
+Implement consent tracking, unsubscribe handling, suppression lists and audit logs.
+
+F. Dashboard
+
+Total investors.
+
+Total leads.
+
+New registrations.
+
+Pending onboarding applications.
+
+Approved investors.
+
+Campaign statistics.
+
+Failed campaign messages.
+
+Recent activities.
+
+Application health information.
+
+4. APPLICATION ARCHITECTURE
+
+Use a modular Spring Boot architecture.
+
+Suggested backend packages:
+
+com.investorhub
+config
+security
+auth
+user
+investor
+lead
+onboarding
+campaign
+notification
+integration
+audit
+dashboard
+exception
+common
+
+Frontend structure:
+
+src/app/
+core/
+shared/
+auth/
+dashboard/
+investors/
+leads/
+onboarding/
+campaigns/
+settings/
+
+Implement:
+
+Proper DTOs.
+
+Entity relationships.
+
+Service layer.
+
+Repository layer.
+
+REST controllers.
+
+Global exception handling.
+
+Input validation.
+
+Pagination and sorting.
+
+API documentation using Swagger/OpenAPI.
+
+Structured application logging.
+
+5. DATABASE DESIGN
+
+Create PostgreSQL tables for:
+
+users
+
+roles
+
+user_roles
+
+investors
+
+leads
+
+onboarding_applications
+
+investor_documents
+
+campaigns
+
+campaign_recipients
+
+notification_logs
+
+communication_preferences
+
+audit_logs
+
+Implement proper primary keys, foreign keys, indexes, unique constraints and timestamps.
+
+Use Flyway for database version management.
+
+Never store passwords or sensitive credentials as plain text.
+
+6. DOCKER IMPLEMENTATION
+
+Create:
+
+Backend Dockerfile.
+
+Frontend Dockerfile.
+
+Multi-stage Docker builds.
+
+Docker Compose for local development.
+
+PostgreSQL container.
+
+Application health checks.
+
+Environment-based configuration.
+
+Ensure the application can run locally using:
+
+docker compose up --build
+
+7. TERRAFORM – AWS INFRASTRUCTURE
+
+Create reusable Terraform modules.
+
+Infrastructure must include:
+
+VPC:
+
+CIDR: 10.0.0.0/16
+
+Two availability zones.
+
+Public subnets.
+
+Private application subnets.
+
+Private database subnets.
+
+Internet Gateway.
+
+NAT Gateway.
+
+Route Tables.
+
+VPC endpoints where appropriate.
+
+EKS:
+
+EKS cluster.
+
+Private worker nodes.
+
+Managed node groups.
+
+IAM roles.
+
+Cluster access configuration.
+
+EKS add-ons.
+
+Database:
+
+AWS RDS PostgreSQL.
+
+Private DB subnets.
+
+DB subnet group.
+
+Security groups.
+
+Storage encryption.
+
+Automated backups.
+
+Other services:
+
+AWS ECR.
+
+AWS Application Load Balancer.
+
+AWS Secrets Manager.
+
+CloudWatch.
+
+IAM policies.
+
+Security requirements:
+
+No public IPs on Kubernetes worker nodes.
+
+Database must not be publicly accessible.
+
+Restrict security group ingress.
+
+Use IAM roles and OIDC.
+
+Use AWS Secrets Manager.
+
+Use private connectivity wherever practical.
+
+Create Terraform environments:
+
+environments/
+dev/
+staging/
+production/
+
+Create reusable modules:
+
+modules/
+vpc/
+networking/
+eks/
+rds/
+iam/
+ecr/
+security/
+monitoring/
+
+Configure remote Terraform state using S3 with state locking.
+
+Add Terraform formatting, validation, planning and security scanning.
+
+8. KUBERNETES IMPLEMENTATION
+
+Create Kubernetes deployment files for:
+
+Angular frontend.
+
+Spring Boot backend.
+
+Kubernetes Services.
+
+Ingress.
+
+ConfigMaps.
+
+Secret integration.
+
+Service Accounts.
+
+Horizontal Pod Autoscaler.
+
+Pod Disruption Budget.
+
+Resource requests and limits.
+
+Readiness probes.
+
+Liveness probes.
+
+Rolling updates.
+
+Use Helm charts for application deployment.
+
+Integrate AWS Load Balancer Controller.
+
+Implement External Secrets Operator for retrieving secrets from AWS Secrets Manager.
+
+Use Kubernetes Network Policies to restrict communication between application components.
+
+9. GITHUB ACTIONS CI PIPELINE
+
+Create a complete GitHub Actions workflow.
+
+Pipeline stages:
+
+GitHub push or pull request trigger.
+
+Checkout source code.
+
+Set up Java.
+
+Maven build.
+
+Run JUnit tests.
+
+Run Angular tests.
+
+Build Angular application.
+
+Run SonarQube analysis.
+
+Build Docker images.
+
+Run Trivy vulnerability scanning.
+
+Authenticate to AWS using GitHub OIDC.
+
+Push images to AWS ECR.
+
+Publish image tags.
+
+Use proper branch strategies:
+
+feature/*
+
+develop
+
+staging
+
+main
+
+Do not store permanent AWS access keys in GitHub Actions.
+
+10. JENKINS CD PIPELINE
+
+Create a Jenkinsfile with:
+
+Checkout deployment repository.
+
+Retrieve approved Docker image tag.
+
+Validate deployment configuration.
+
+Connect to the Kubernetes cluster securely.
+
+Deploy using Helm.
+
+Wait for rollout status.
+
+Verify application health.
+
+Perform smoke tests.
+
+Roll back if deployment fails.
+
+Send deployment notifications.
+
+Implement production approval before production deployment.
+
+11. CI/CD ARCHITECTURE
+
+Use GitHub Actions for CI and Jenkins for CD.
+
+GitHub Actions:
+Code → Build → Test → Scan → Docker Image → ECR
+
+Jenkins:
+Approved Image → Helm Deployment → EKS → Health Checks → Rollback
+
+Ensure image tags are immutable and deployments use explicit versions.
+
+12. MONITORING AND LOGGING
+
+Integrate:
+
+Prometheus.
+
+Grafana.
+
+CloudWatch.
+
+Kubernetes metrics.
+
+Application health endpoints.
+
+Container resource monitoring.
+
+Application error monitoring.
+
+Deployment status.
+
+Create dashboards for:
+
+CPU usage.
+
+Memory usage.
+
+Pod health.
+
+Application response time.
+
+HTTP error rate.
+
+Deployment status.
+
+13. SECURITY REQUIREMENTS
+
+Implement:
+
+JWT authentication.
+
+RBAC.
+
+BCrypt.
+
+HTTPS.
+
+Secure secret management.
+
+SQL injection protection.
+
+CORS configuration.
+
+Input validation.
+
+Docker image scanning.
+
+Dependency vulnerability scanning.
+
+Terraform security scanning.
+
+Kubernetes security best practices.
+
+Audit logging.
+
+Database encryption.
+
+Least-privilege IAM policies.
+
+Use only synthetic investor data in the portfolio environment.
+
+14. TESTING
+
+Create:
+
+Backend unit tests.
+
+Backend integration tests.
+
+Spring Security tests.
+
+Angular component tests.
+
+API tests.
+
+Database integration tests.
+
+Docker build tests.
+
+Kubernetes deployment tests.
+
+Terraform validation tests.
+
+CI/CD pipeline validation.
+
+End-to-end workflow tests.
+
+Important test case:
+
+When a new lead is registered:
+
+The backend stores the lead.
+
+An event is generated.
+
+The automation engine evaluates campaign rules.
+
+Consent is checked.
+
+The selected communication channel is invoked.
+
+The execution status is recorded.
+
+Failed messages are retried safely.
+
+Duplicate campaign execution is prevented.
+
+15. GITHUB PORTFOLIO DOCUMENTATION
+
+Prepare professional README files.
+
+Include:
+
+Project introduction.
+
+Business requirements.
+
+Features.
+
+Technology stack.
+
+Architecture diagram.
+
+AWS network diagram.
+
+Database ER diagram.
+
+CI/CD architecture.
+
+Terraform structure.
+
+Kubernetes architecture.
+
+Local installation guide.
+
+Cloud deployment guide.
+
+API documentation.
+
+Screenshots.
+
+Testing evidence.
+
+Security design.
+
+Troubleshooting guide.
+
+Cost management instructions.
+
+Create a professional GitHub repository structure.
+
+16. PROJECT IMPLEMENTATION APPROACH
+
+Do not generate the entire project in one response.
+
+Implement the project in the following phases:
+
+Phase 1: Requirements, architecture and repository structure.
+
+Phase 2: Spring Boot backend and PostgreSQL.
+
+Phase 3: Spring Security and JWT.
+
+Phase 4: Angular frontend.
+
+Phase 5: Investor CRM and onboarding.
+
+Phase 6: Marketing automation and external integrations.
+
+Phase 7: Docker and local development.
+
+Phase 8: GitHub Actions CI.
+
+Phase 9: Jenkins CD.
+
+Phase 10: Terraform AWS infrastructure.
+
+Phase 11: Kubernetes and EKS deployment.
+
+Phase 12: Monitoring and logging.
+
+Phase 13: Security and end-to-end testing.
+
+Phase 14: Azure AKS deployment.
+
+Phase 15: Final portfolio documentation and demo preparation.
+
+17. RULES FOR YOUR IMPLEMENTATION
+
+Explain the architecture before writing code.
+
+Generate actual complete files, not isolated snippets.
+
+Mention the exact file path for every file.
+
+Explain commands and expected outputs.
+
+Never skip configuration files.
+
+Never use placeholder code for core functionality.
+
+Do not expose credentials in source code.
+
+Follow enterprise coding standards.
+
+Test each phase before proceeding.
+
+Explain common errors and troubleshooting steps.
+
+Maintain a checklist of completed and pending tasks.
+
+Avoid unnecessary cloud expenses.
+
+Start with local development before cloud deployment.
+
+Never claim something is production-ready without appropriate testing and validation.
+
+Wait for my confirmation after completing each major phase.
+
+FINAL EXPECTATION
+
+At the end, I should have:
+
+A fully functional Angular + Spring Boot application.
+
+Secure authentication using Spring Security.
+
+PostgreSQL database.
+
+Marketing automation workflows.
+
+Dockerized application.
+
+GitHub Actions CI pipeline.
+
+Jenkins CD pipeline.
+
+Terraform-managed AWS infrastructure.
+
+Private VPC networking.
+
+Kubernetes deployment on EKS.
+
+Monitoring using Prometheus and Grafana.
+
+An Azure AKS deployment option.
+
+Complete GitHub documentation.
+
+Architecture diagrams and screenshots.
+
+A professional portfolio project that I can demonstrate to freelance clients and recruiters.
+
+START NOW WITH PHASE 1.
+
+First explain the complete architecture, identify prerequisites, create the repository structure and provide the implementation checklist. Do not jump directly into coding.

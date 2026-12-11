@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-backend
+spec:
+  replicas: {{ .Values.backend.replicaCount }}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}-backend
+  template:
+    metadata:
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/path: "/actuator/prometheus"
+        prometheus.io/port: "{{ .Values.backend.port }}"
+      labels:
+        app: {{ .Release.Name }}-backend
+    spec:
+      serviceAccountName: {{ default (printf "%s-backend" .Release.Name) .Values.serviceAccount.name }}
+      containers:
+        - name: backend
+          image: "{{ required "ecrRegistry is required" .Values.ecrRegistry }}/{{ .Values.backend.imageRepository }}:{{ required "imageTag is required" .Values.imageTag }}"
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: {{ .Values.backend.port }}
+          envFrom:
+            - secretRef:
+                name: investorhub-runtime
+            - configMapRef:
+                name: {{ .Release.Name }}-backend
+          resources:
+{{ toYaml .Values.resources.backend | indent 12 }}
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: {{ .Values.backend.port }}
+            initialDelaySeconds: 20
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: {{ .Values.backend.port }}
+            initialDelaySeconds: 30
+            periodSeconds: 20

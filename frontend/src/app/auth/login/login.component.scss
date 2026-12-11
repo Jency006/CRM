@@ -1,0 +1,28 @@
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #f4f7fb;
+
+  mat-card {
+    width: min(420px, calc(100vw - 32px));
+  }
+
+  form,
+  mat-card-content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  mat-card-content {
+    gap: 16px;
+  }
+
+  form {
+    gap: 12px;
+  }
+
+  .error {
+    color: #b00020;
+  }
+}

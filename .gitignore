@@ -1,0 +1,41 @@
+# Operating systems
+.DS_Store
+Thumbs.db
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+
+# Environment and secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Java / Maven
+backend/target/
+backend/.mvn/timing/
+backend/.mvn/wrapper/maven-wrapper.jar
+
+# Angular / Node
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/npm-debug.log*
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+
+# Helm / Kubernetes
+*.tgz
+
+# Reports and local artifacts
+coverage/
+test-results/
+reports/
+
